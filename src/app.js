@@ -1,6 +1,7 @@
 import express from 'express';
 //const express = require('express'); fomrer import statement
 import {printHello, printGoodby as goodBye} from '../page.js';
+import {v4 as uuidv4} from 'uuid';
 
 const app = express();
 
@@ -27,12 +28,16 @@ function findProduct(id){
 }
 
 function getLastId(){
+    //Step 1: Check if the products array is empty
+    //If it is empty, return 0 as the last ID
     if(products.length === 0){
         return 0;
     }
 
+    //Step 2: Get the last product in the products array.
     const lastProductIndex = products.length -1;
 
+    //Step 3: 
     const lastProduct = products[lastProductIndex];
 
     return lastProduct.id;
@@ -62,9 +67,12 @@ app.post('/products', (req, res)=>{
         return res.status(400).json({error: "Product ID should not be provided"});
     }
 
-    //Step 2: Generate a new product ID based on the length of the products array
-    const lastId = getLastId();
-    const productId = lastId + 1;
+    //Step 2: Generate a new product ID based on the last id in the products array (false DB)
+    // const lastId = getLastId();
+    // const productId = lastId + 1;
+
+    const productId = uuidv4();
+    
     //Step 3: Add the generated product ID to the request body
     req.body.id = productId;
 
